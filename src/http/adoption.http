@@ -1,0 +1,43 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwMzczMTQ2LCJleHAiOjE3NjAzNzM3NDZ9.F-ExjFHZ4EYDGMmeR6gEFOlyQUzlci3Ay5rO_gB0heU
+@baseUrl = http://localhost:3000/api/adoption/public
+
+### 🟢 Obtener todas las adopciones
+GET {{baseUrl}}
+Authorization: Bearer {{token}}
+
+### 🟢 Obtener adopción por ID
+GET {{baseUrl}}/1
+Authorization: Bearer {{token}}
+
+### 🟡 Crear nueva adopción
+POST {{baseUrl}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "adoption_date": "2024-11-10",
+  "identification": "ADP-001",
+  "adopter_name": "Carlos Pérez",
+  "value": 250.00,
+  "dog_id": 1,
+  "status": "ACTIVE"
+}
+
+### 🟠 Actualizar adopción
+PATCH {{baseUrl}}/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "adopter_name": "María Gómez",
+  "value": 300.00,
+  "status": "ACTIVE"
+}
+
+### 🔴 Eliminar adopción (física)
+DELETE {{baseUrl}}/1
+Authorization: Bearer {{token}}
+
+### ⚫ Eliminar adopción (lógica)
+DELETE {{baseUrl}}/1/logic
+Authorization: Bearer {{token}}

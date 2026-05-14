@@ -1,0 +1,43 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwMzczMTQ2LCJleHAiOjE3NjAzNzM3NDZ9.F-ExjFHZ4EYDGMmeR6gEFOlyQUzlci3Ay5rO_gB0heU
+@baseUrl = http://localhost:3000/api/dog/public
+
+### 🟢 Obtener todos los perros
+GET {{baseUrl}}
+Authorization: Bearer {{token}}
+
+### 🟢 Obtener perro por ID
+GET {{baseUrl}}/1
+Authorization: Bearer {{token}}
+
+### 🟡 Crear nuevo perro
+POST {{baseUrl}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "breed": "Labrador",
+  "birth_date": "2020-05-10",
+  "color": "Brown",
+  "vaccinated": true,
+  "status": "ACTIVE"
+}
+
+### 🟠 Actualizar perro
+PATCH {{baseUrl}}/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "breed": "Golden Retriever",
+  "color": "Golden",
+  "vaccinated": true,
+  "status": "ACTIVE"
+}
+
+### 🔴 Eliminar perro (físico)
+DELETE {{baseUrl}}/1
+Authorization: Bearer {{token}}
+
+### ⚫ Eliminar perro (lógico)
+DELETE {{baseUrl}}/1/logic
+Authorization: Bearer {{token}}
